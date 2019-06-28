@@ -3,3 +3,6 @@
 
 **Q:** Firefox crashes immediately on launch. What should I do?  
 **A:** Verify that the build works standalone and make sure to use a prefs.js file from fuzzdata.
+
+**Q:** Which OSs are supported?  
+**A:** Currently Linux, MacOS and Windows are supported. Android support is under development.
