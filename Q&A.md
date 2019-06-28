@@ -6,3 +6,9 @@
 
 **Q:** Which OSs are supported?  
 **A:** Currently Linux, MacOS and Windows are supported. Android support is under development.
+
+**Q:** Which builds are best for fuzzing?  
+**A:** [ASan builds](https://developer.mozilla.org/en-US/docs/Mozilla/Testing/Firefox_and_Address_Sanitizer) are typically the best to start with. They can be found [here](https://tools.taskcluster.net/index/gecko.v2.mozilla-central.latest.firefox) or use [fuzzfetch](https://github.com/MozillaSecurity/fuzzfetch).
+
+**Q:** Are the bugs eligible for a bug bounty?  
+**A:** Yes. See the full details [here](https://www.mozilla.org/en-US/security/bug-bounty/).
