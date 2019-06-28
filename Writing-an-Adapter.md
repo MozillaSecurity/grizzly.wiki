@@ -5,6 +5,8 @@ To write an Adapter see the [Adapter](https://github.com/MozillaSecurity/grizzly
 Advanced Adapter
 ----------------
 To write an Adapter for an existing fuzzer/test case generator here is a generic example that can be modified. We currently use variations of this Adapter to run internal fuzzers such as [Avalanche](https://github.com/MozillaSecurity/avalanche) and [Dharma](https://github.com/MozillaSecurity/dharma) and external fuzzers such as [Domato](https://github.com/googleprojectzero/domato) and [Radamsa](https://gitlab.com/akihe/radamsa).
+
+This example assumes that the binary `FUZZTOOL_PATH` takes two arguments `--count` number of test cases to generate and `--out` the path to dump test cases in. It also assumes when launched it will generate single files HTML test cases and exit when complete returning 0 on success.
 ```python
 from contextlib import contextmanager
 import os
