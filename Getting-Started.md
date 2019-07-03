@@ -39,12 +39,14 @@ git clone https://github.com/MozillaSecurity/grizzly.git
 python -m pip install -e grizzly --user
 ```
 
-## Download a Firefox build to run. 
+## Get a Firefox build
 Download a ASan fuzzing build via fuzzfetch (recommended)
 ```
 python -m fuzzfetch -a -n firefox --fuzzing -o $CODE/browsers/
 ```
 Or Download manually from [Taskcluster](https://tools.taskcluster.net/index/gecko.v2.mozilla-central.latest.firefox) and unpack to `$CODE/browsers/firefox`.
+
+[Building Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Testing/Firefox_and_Address_Sanitizer) is also an option.
 
 ## Running 'no-op' example adapter
 ```
