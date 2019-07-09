@@ -1,5 +1,5 @@
 **Q:** Can multiple Grizzly instances be run in parallel?  
-**A:** Yes. However it is up to the Adapter developer to maintain support for this functionality.
+**A:** Yes, if your adaptor is multi-process safe, Grizzly is too.
 
 **Q:** Firefox crashes immediately on launch. What should I do?  
 **A:** Verify that the build works standalone and make sure to use a prefs.js file from [fuzzdata](https://github.com/MozillaSecurity/fuzzdata).
