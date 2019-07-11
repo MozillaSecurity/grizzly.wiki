@@ -1,6 +1,49 @@
 Basic Adapter
 -------------
-To write an Adapter see the [Adapter](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) template and the [no-op](https://github.com/MozillaSecurity/grizzly/tree/master/grizzly/adapters/NoOpAdapter) example Adapter.
+To write an adapter see the [Adapter](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) template and for a working example see the [no-op](https://github.com/MozillaSecurity/grizzly/tree/master/grizzly/adapters/NoOpAdapter) example adapter.
+
+This example will work with [Domato](https://github.com/googleprojectzero/domato) with very little modification but it is mainly meant to act as an example so some assumptions are made.
+
+```python
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+
+from grizzly.common import Adapter, TestFile
+
+class BasicExampleAdapter(Adapter):
+    NAME = "basic"
+
+    def setup(self, _):
+        self.enable_harness()
+        # create directory to temporarily store generated content
+        self.fuzz["tmp"] = tempfile.mkdtemp(prefix="fuzz_gen_")
+        # command used to call fuzzer to generate output
+        self.fuzz["cmd"] = [
+            os.environ["FUZZTOOL"],  # binary to call
+            "--no_of_files", "1",
+            "--output_dir", self.fuzz["tmp"]
+        ]
+
+    def generate(self, testcase, *_):
+        # launch fuzzer to generate a single file
+        subprocess.check_output(self.fuzz["cmd"])
+        # lookup the name of the newly generated file on disk
+        gen_file = os.path.join(self.fuzz["tmp"], os.listdir(self.fuzz["tmp"])[0])
+        # create a TestFile from the generated file
+        test_file = TestFile.from_file(gen_file, testcase.landing_page)
+        # remove generated file now that the data has been added to a test file
+        os.remove(gen_file)
+        # add test file to the testcase
+        testcase.add_file(test_file)
+
+    def shutdown(self):
+        # remove temporary working directory if needed
+        if os.path.isdir(self.fuzz["tmp"]):
+            shutil.rmtree(self.fuzz["tmp"], ignore_errors=True)
+```
 
 Advanced Adapter
 ----------------
