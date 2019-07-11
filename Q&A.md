@@ -15,3 +15,6 @@
 
 **Q:** Does Grizzly work with browsers other than Firefox?  
 **A:** Grizzly is meant to be browser agnostic. At the moment we only provide a Target to work with Firefox. Adding support for other browsers via a [Target](https://github.com/MozillaSecurity/grizzly/tree/master/grizzly/target) is possible and encouraged.
+
+**Q:** Does Grizzly support tools/fuzzers written in languages other than Python?  
+**A:** Yes. See [here](https://github.com/MozillaSecurity/grizzly/wiki/Writing-an-Adapter#advanced-adapter) for an example.
