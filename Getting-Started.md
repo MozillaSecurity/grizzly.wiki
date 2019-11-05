@@ -27,7 +27,7 @@ git clone https://github.com/MozillaSecurity/grizzly.git
 python -m pip install -e grizzly --user
 ```
 ## Get a Firefox build
-Download an ASan fuzzing build via fuzzfetch -  _recommended_.
+Download an ASan fuzzing build via [fuzzfetch](https://github.com/MozillaSecurity/fuzzfetch/) -  _recommended_.
 ```
 git clone https://github.com/MozillaSecurity/fuzzfetch.git
 python -m pip install -e fuzzfetch --user
