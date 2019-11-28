@@ -1,5 +1,6 @@
 # Welcome to the Grizzly wiki!
 
-* Getting started? See [here](https://github.com/MozillaSecurity/grizzly/wiki/Getting-Started) for the setup and install walk through. 
-* Writing an Adapter? See [here](https://github.com/MozillaSecurity/grizzly/wiki/Writing-an-Adapter) for more details.  
-* Stuck or have a question? Have a look the [Q&A](https://github.com/MozillaSecurity/grizzly/wiki/Q&A) and feel free to ask questions in the [#fuzzing](https://www.irccloud.com/invite?channel=%23fuzzing&hostname=irc.mozilla.org&port=6697&ssl=1) IRC channel
+* Getting started? See [here](Getting-Started) for the setup and install walk through. 
+* Writing an Adapter? See [here](Writing-an-Adapter) for more details.  
+* What do [results](Managing-Results) look like and how to [report](Managing-Results#reporting) them? 
+* Stuck or have a question? Have a look the [Q&A](https://github.com/MozillaSecurity/grizzly/wiki/Q&A)
