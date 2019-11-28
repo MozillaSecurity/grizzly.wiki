@@ -34,7 +34,7 @@ python -m pip install -e fuzzfetch --user
 python -m fuzzfetch -a -n firefox --fuzzing -o $CODE/browsers/
 ```
 _- or -_  
-Download a build from [Firefoc-CI](https://firefox-ci-tc.services.mozilla.com/tasks/index/gecko.v2.mozilla-central.latest.firefox) and unpack to `$CODE/browsers/firefox`.  
+Download a build from [Firefox-CI](https://firefox-ci-tc.services.mozilla.com/tasks/index/gecko.v2.mozilla-central.latest.firefox) and unpack to `$CODE/browsers/firefox`.  
 _- or -_  
 [Building Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Testing/Firefox_and_Address_Sanitizer) is also an option.  
 ### prefs.js
