@@ -38,4 +38,4 @@ Reporting
 ---------
 Reporting issues in Firefox is done via [Bugzilla](https://bugzilla.mozilla.org/home). When reporting security bugs be sure to review the [security bug bounty program](https://www.mozilla.org/en-US/security/bug-bounty/). Of course all bugs are welcome and appreciated.
 
-A standalone test case with the appropriate logs is ideal when logging a bug. If unsure what to include or a standalone test is not available create a **zip archive** containing the **log directory** and **test case directory** and attach it to the bug report.
+A standalone test case with the appropriate logs is ideal when logging a bug. If unsure what to include or a standalone test is not available create a **zip archive** containing the **log directory** and **test case directory** of a result and attach it to the bug report.
