@@ -40,4 +40,4 @@ Reporting issues in Firefox is done via [Bugzilla](https://bugzilla.mozilla.org/
 
 A standalone test case with the appropriate logs is ideal when logging a bug. If unsure what to include or a standalone test is not available create a **zip archive** containing the **log directory** and **test case directory** of a result and attach it to the bug report.
 
-**Bonus:** Adding `grizzly` to the `Blocks:` field in Bugzilla (click `Show Advanced Fields` when logging a new issue) will help Grizzly developers plan and improved Grizzly in the future.
+**Bonus:** Adding `grizzly` to the `Blocks:` field in Bugzilla (click `Show Advanced Fields` when logging a new issue) will help Grizzly developers plan and improve Grizzly in the future.
