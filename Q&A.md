@@ -2,7 +2,7 @@
 **A:** Yes, if your Adapter is multi-process safe, Grizzly is too.
 
 **Q:** Firefox crashes immediately on launch. What should I do?  
-**A:** Verify that the build works standalone and make sure to use a prefs.js file from [fuzzdata](https://github.com/MozillaSecurity/fuzzdata).
+**A:** Verify that the build works standalone and make sure to use a up-to-date prefs.js. [PrefPicker](https://github.com/MozillaSecurity/prefpicker) can be used to generate prefs.js files for fuzzing.
 
 **Q:** Which OSs are supported?  
 **A:** Currently Linux, MacOS and Windows are supported. Android support is under development.
