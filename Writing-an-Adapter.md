@@ -1,7 +1,13 @@
-Basic Adapter
--------------
+Overview
+--------
+To run a fuzzer via Grizzly an [Adapter](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) must be created. Depending on the fuzzer and the use case an Adapter may only be a few lines of Python. Only the `generate()` method must be implemented but typically `setup()` is implemented as well.
+
+The most basic Adapter only needs to add a single TestFile to the TestCase and it must point to `TestCase.landing_page` (the test case entry point). In other words if the Adapter attaches a TestFile to the TestCase object and `TestFile.file_name == TestCase.landing_page` Grizzly will handle the rest. TestFiles can be added to the TestCase via `TestCase.add_file()`. There are other ways to do this as well [see here](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py).
+
 To write an adapter see the [Adapter](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) template and for a working example see the [no-op](https://github.com/MozillaSecurity/grizzly/tree/master/grizzly/adapters/NoOpAdapter) example adapter.
 
+Basic Adapter
+-------------
 This example will work with [Domato](https://github.com/googleprojectzero/domato) with very little modification but it is mainly meant to act as an example so some assumptions are made.
 
 ```python
