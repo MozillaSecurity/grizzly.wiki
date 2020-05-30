@@ -22,7 +22,7 @@ from grizzly.common import Adapter, TestFile
 class BasicExampleAdapter(Adapter):
     NAME = "basic"
 
-    def setup(self, input_path, _):
+    def setup(self, input_path, server_map):
         self.enable_harness()
         # create directory to temporarily store generated content
         self.fuzz["tmp"] = mkdtemp(prefix="fuzz_gen_")
@@ -32,6 +32,19 @@ class BasicExampleAdapter(Adapter):
             "--no_of_files", "1",
             "--output_dir", self.fuzz["tmp"]
         ]
+        # This is also a good place place to make content
+        # in other directories accessible via the web server.
+        # For example assume that "/test/data/" contains:
+        # - a.html
+        # - b/c.js
+        # - media/d.jpg
+        # Using server_map.set_include("inc",  "/test/data/")
+        # it can be made accessible via a test case as:
+        # - /inc/a.html
+        # - /inc/sub/include.js
+        # - media/d.jpg
+        # Content served via includes is automatically added
+        # to the test case.
 
     def generate(self, testcase, _):
         # launch fuzzer to generate a single file
