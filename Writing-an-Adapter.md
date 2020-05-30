@@ -32,7 +32,7 @@ class BasicExampleAdapter(Adapter):
             "--no_of_files", "1",
             "--output_dir", self.fuzz["tmp"]
         ]
-        # This is also a good place place to make content
+        # This is also a good place to make content
         # in other directories accessible via the web server.
         # For example assume that "/test/data/" contains:
         # - a.html
