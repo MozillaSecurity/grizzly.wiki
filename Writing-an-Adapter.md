@@ -92,8 +92,8 @@ class ExampleAdapter(Adapter):
         self.fuzz["generator"] = FuzzGenerator(input_path)
 
     def generate(self, testcase, _):
-        with self.fuzz["generator"].testcase() as fname:
-            testcase.add_file_file(fname, file_name=testcase.landing_page)
+        with self.fuzz["generator"].fuzzed_file() as fpath:
+            testcase.add_from_file(fpath, file_name=testcase.landing_page)
 
     def shutdown(self):
         if "generator" in self.fuzz:
@@ -128,8 +128,7 @@ class FuzzGenerator(object):
         self._null.close()
 
     @contextmanager
-    def testcase(self):
-        assert self._queue or self._worker
+    def fuzzed_file(self):
         if self._worker is not None:
             # wait for sample generation to complete
             deadline = time() + self.GEN_TIMEOUT
@@ -144,6 +143,8 @@ class FuzzGenerator(object):
             self._queue = listdir(self._pool)
             if not self._queue:
                 raise ExampleError("Test case generator failed to generate test cases")
+        elif not self._queue:
+            raise ExampleError("Queue is empty and worker is not running")
         pending = pathjoin(self._pool, self._queue.pop())
         try:
             yield pending
