@@ -1,5 +1,5 @@
 ## Prerequisites
-Git, Python and Pip are required.
+Git, Python3 and Pip are required. Python 2 is no longer supported.
 
 ## Install & Setup
 ### Setup working directories
