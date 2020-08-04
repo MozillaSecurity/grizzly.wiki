@@ -27,9 +27,8 @@ _- or -_
 ### prefs.js
 Generate prefs via [prefpicker](//github.com/MozillaSecurity/prefpicker) -  _recommended_.
 ```
-git clone https://github.com/MozillaSecurity/prefpicker.git
-python3 -m pip install -e prefpicker --user
-python3 -m prefpicker $CODE/prefpicker/prefpicker/templates/browser-fuzzing.yml $CODE/prefs.js
+python3 -m pip install prefpicker --user
+python3 -m prefpicker browser-fuzzing.yml $CODE/prefs.js
 ```
 _- or -_  
 Use your own prefs.js file.
