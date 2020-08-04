@@ -12,13 +12,13 @@ cd $CODE
 ### Download and setup Grizzly
 ```
 git clone https://github.com/MozillaSecurity/grizzly.git
-python -m pip install -e grizzly --user
+python3 -m pip install -e grizzly --user
 ```
 ## Get a Firefox build
 Download an ASan fuzzing build via [fuzzfetch](//github.com/MozillaSecurity/fuzzfetch/) -  _recommended_.
 ```
-python -m pip install fuzzfetch --user
-python -m fuzzfetch --asan --name firefox --fuzzing -o $CODE/browsers/
+python3 -m pip install fuzzfetch --user
+python3 -m fuzzfetch --asan --name firefox --fuzzing -o $CODE/browsers/
 ```
 _- or -_  
 Download a build from [Firefox-CI](//firefox-ci-tc.services.mozilla.com/tasks/index/gecko.v2.mozilla-central.latest.firefox) and unpack to `$CODE/browsers/firefox`.  
@@ -28,15 +28,15 @@ _- or -_
 Generate prefs via [prefpicker](//github.com/MozillaSecurity/prefpicker) -  _recommended_.
 ```
 git clone https://github.com/MozillaSecurity/prefpicker.git
-python -m pip install -e prefpicker --user
-python -m prefpicker $CODE/prefpicker/prefpicker/templates/browser-fuzzing.yml $CODE/prefs.js
+python3 -m pip install -e prefpicker --user
+python3 -m prefpicker $CODE/prefpicker/prefpicker/templates/browser-fuzzing.yml $CODE/prefs.js
 ```
 _- or -_  
 Use your own prefs.js file.
 ## Running 'no-op' example adapter
 ```
 cd grizzly
-python -m grizzly $CODE/browsers/firefox/firefox no-op -p $CODE/prefs.js
+python3 -m grizzly $CODE/browsers/firefox/firefox no-op -p $CODE/prefs.js
 ```
 If everything is working correctly Firefox should launch with a single tab (the fuzzing harness) and a second tab should open and close rapidly. The 'no-op' adapter is meant to be an example and does not really do much. Hit `Ctrl+C` to stop Grizzly at any time.
 
