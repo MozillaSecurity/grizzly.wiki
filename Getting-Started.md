@@ -24,7 +24,9 @@ _- or -_
 Download a build from [Firefox-CI](//firefox-ci-tc.services.mozilla.com/tasks/index/gecko.v2.mozilla-central.latest.firefox) and unpack to `$CODE/browsers/firefox`.  
 _- or -_  
 [Building Firefox](//developer.mozilla.org/en-US/docs/Mozilla/Testing/Firefox_and_Address_Sanitizer) is also an option.  
-### prefs.js
+### Custom prefs.js file
+This step is optional since Grizzly will automatically generate a pref.js file if one is not provided.
+
 Generate prefs via [prefpicker](//github.com/MozillaSecurity/prefpicker) -  _recommended_.
 ```
 python3 -m pip install prefpicker --user
