@@ -23,7 +23,7 @@ python3 -m fuzzfetch --asan --name firefox --fuzzing -o $CODE/browsers/
 _- or -_  
 Download a build from [Firefox-CI](//firefox-ci-tc.services.mozilla.com/tasks/index/gecko.v2.mozilla-central.latest.firefox) and unpack to `$CODE/browsers/firefox`.  
 _- or -_  
-[Building Firefox](//developer.mozilla.org/en-US/docs/Mozilla/Testing/Firefox_and_Address_Sanitizer) is also an option.  
+[Building Firefox](//firefox-source-docs.mozilla.org/tools/sanitizer/asan.html#what-is-address-sanitizer) is also an option.  
 ### Custom prefs.js file
 This step is optional since Grizzly will automatically generate a pref.js file if one is not provided.
 
