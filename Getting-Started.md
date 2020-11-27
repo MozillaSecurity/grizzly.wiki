@@ -10,9 +10,15 @@ mkdir $CODE/browsers
 cd $CODE
 ```
 ### Download and setup Grizzly
+Install from GitHub. This is _recommended_ if you plan to fuzz.
 ```
 git clone https://github.com/MozillaSecurity/grizzly.git
 python3 -m pip install -e grizzly --user
+```
+_- or -_  
+Install from PyPI. Simple install, useful if you only plan to use `grizzly.reduce` and `grizzly.replay`.
+```
+python3 -m pip install grizzly-framework
 ```
 ## Get a Firefox build
 Download an ASan fuzzing build via [fuzzfetch](//github.com/MozillaSecurity/fuzzfetch/) -  _recommended_.
