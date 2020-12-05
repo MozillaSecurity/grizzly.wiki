@@ -1,4 +1,4 @@
-## Test case basics
+## Loading test cases
 There are a few forms of a test case that are supported. These are most relevant when using [Grizzly replay](grizzly-replay) or Grizzly reduce.
 
 ### Single file
