@@ -1,5 +1,5 @@
 ## Overview
-Grizzly replay is a tool to enable (re)running existing test cases. It can be used to verify fixes or investigate issues by capturing logs with different builds and with debugging tools. All that is needed is a browser build and a [test case](test-case). Be sure to check `python3 -m grizzy.replay -h` for all available options.
+Grizzly replay is a tool to enable (re)running existing test cases. It can be used to verify fixes or investigate issues by capturing logs with different builds and with debugging tools. All that is needed is a browser build and a [test case](test-cases). Be sure to check `python3 -m grizzy.replay -h` for all available options.
 
 ## Common scenarios
 
