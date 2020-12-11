@@ -1,5 +1,5 @@
 ## Loading test cases
-There are a few forms of a test case that are supported. These are most relevant when using [Grizzly replay](grizzly-replay) or Grizzly reduce.
+There are a few forms of a test case that are supported. These are most relevant when using [Grizzly Replay](grizzly-replay) or [Grizzly Reduce](grizzly-reduce).
 
 ### Single file
 Very simple. A single file with no includes, just the content that triggers the issue.
