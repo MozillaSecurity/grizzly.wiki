@@ -18,3 +18,6 @@
 
 **Q:** Does Grizzly support tools/fuzzers written in languages other than Python?  
 **A:** Yes. See [here](//github.com/MozillaSecurity/grizzly/wiki/Writing-an-Adapter#advanced-adapter) for an example.
+
+**Q:** How do I get an aggregate report for fuzzing instances?  
+**A:** `python3 -m grizzly.common.status_reporter --system-report`
