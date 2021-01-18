@@ -1,14 +1,18 @@
 Overview
 --------
-To run a fuzzer via Grizzly an [Adapter](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) must be created. Depending on the fuzzer and the use case an Adapter may only be a few lines of Python. Only the `generate()` method must be implemented but typically `setup()` is implemented as well.
+To run a fuzzer via Grizzly an [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) must be created. Depending on the fuzzer and the use case an Adapter may only be a few lines of Python. Only the `generate()` method must be implemented but typically `setup()` is implemented as well.
 
-The most basic Adapter only needs to add a single TestFile to the TestCase and it must point to `TestCase.landing_page` (the test case entry point). In other words if the Adapter attaches a TestFile to the TestCase object and `TestFile.file_name == TestCase.landing_page` Grizzly will handle the rest. TestFiles can be added to the TestCase via `TestCase.add_file()`. There are other ways to do this as well [see here](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py).
+The function of an Adapter is to manage the fuzzer. This includes input (if provided), execution and output data. A [TestCase](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py) must be populated that Grizzly will then use to send the data to the browser. This must be done by the Adapter developer by using the API provided by TestCase and TestFile and in more advanced situations [ServerMap](//github.com/MozillaSecurity/grizzly/blob/master/sapphire/server_map.py).
 
-To write an adapter see the [Adapter](https://github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) template and for a working example see the [no-op](https://github.com/MozillaSecurity/grizzly/tree/master/grizzly/adapters/NoOpAdapter) example adapter.
+**NOTE:** The API is subject to change _without notice_, although this will likely happen infrequently.
+
+The most basic Adapter only needs to add a single TestFile to the TestCase and it must point to `TestCase.landing_page` (the test case entry point). In other words if the Adapter attaches a TestFile to the TestCase object and `TestFile.file_name == TestCase.landing_page` Grizzly will handle the rest. TestFiles can be added to the TestCase via `TestCase.add_file()`. There are other ways to do this as well [see here](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py).
+
+To write an adapter see the [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) template and for a working example see the [no-op](//github.com/MozillaSecurity/grizzly/tree/master/grizzly/adapters/NoOpAdapter) example adapter.
 
 Basic Adapter
 -------------
-This example will work with [Domato](https://github.com/googleprojectzero/domato) with very little modification but it is mainly meant to act as an example so some assumptions are made.
+This example will work with [Domato](//github.com/googleprojectzero/domato) with very little modification but it is mainly meant to act as an example so some assumptions are made.
 
 ```python
 from os import listdir, remove
@@ -66,7 +70,7 @@ class BasicExampleAdapter(Adapter):
 
 Advanced Adapter
 ----------------
-To write an Adapter for an existing fuzzer/test case generator here is a generic example that can be modified. We currently use variations of this Adapter to run internal fuzzers such as [Avalanche](https://github.com/MozillaSecurity/avalanche) and [Dharma](https://github.com/MozillaSecurity/dharma) and external fuzzers such as [Domato](https://github.com/googleprojectzero/domato) and [Radamsa](https://gitlab.com/akihe/radamsa).
+To write an Adapter for an existing fuzzer/test case generator here is a generic example that can be modified. We currently use variations of this Adapter to run internal fuzzers such as [Avalanche](//github.com/MozillaSecurity/avalanche) and [Dharma](//github.com/MozillaSecurity/dharma) and external fuzzers such as [Domato](//github.com/googleprojectzero/domato) and [Radamsa](//gitlab.com/akihe/radamsa).
 
 This example assumes that the fuzzer takes two arguments `--count` number of test cases to generate and `--out` the path to dump test cases in. It also assumes when launched it will generate single files HTML test cases and will exit when complete returning 0 on success.
 ```python
