@@ -2,7 +2,7 @@ Overview
 --------
 To run a fuzzer via Grizzly an [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) must be created. Depending on the fuzzer and the use case an Adapter may only be a few lines of Python. Only the `generate()` method must be implemented but typically `setup()` is implemented as well.
 
-The function of an Adapter is to manage the fuzzer. This includes input (if provided), execution and output data. A [TestCase](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py) must be populated that Grizzly will then use to send the data to the browser. This must be done by the Adapter developer by using the API provided by TestCase and TestFile and in more advanced situations [ServerMap](//github.com/MozillaSecurity/grizzly/blob/master/sapphire/server_map.py).
+The function of the Adapter is to act as the interface between Grizzly and the fuzzer. This includes handling input data (if provided), output data and execution of the fuzzer. A [TestCase](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py) must be populated that Grizzly will then use to send the data to the browser. This must be done by the Adapter developer by using the API provided by TestCase and TestFile and in more advanced situations [ServerMap](//github.com/MozillaSecurity/grizzly/blob/master/sapphire/server_map.py).
 
 **NOTE:** The API is subject to change _without notice_, although this will likely happen infrequently.
 
@@ -12,7 +12,7 @@ To write an adapter see the [Adapter](//github.com/MozillaSecurity/grizzly/blob/
 
 Basic Adapter
 -------------
-This example will work with [Domato](//github.com/googleprojectzero/domato) with very little modification but it is mainly meant to act as an example so some assumptions are made.
+This example will work with [Domato](//github.com/googleprojectzero/domato) with very little modification but it is meant to act as an example so some assumptions are made. This is not meant to be used as is.
 
 ```python
 from os import listdir, remove
