@@ -14,6 +14,7 @@ Basic Adapter
 -------------
 This example will work with [Domato](//github.com/googleprojectzero/domato) with very little modification but it is meant to act as an example so some assumptions are made. This is not meant to be used as is.
 
+#### basic_adapter.py
 ```python
 from os import listdir, remove
 from os.path import isdir, join as pathjoin
@@ -24,8 +25,6 @@ from tempfile import mkdtemp
 from grizzly.adapter import Adapter, TestFile
 
 class BasicExampleAdapter(Adapter):
-    NAME = "basic"
-
     def setup(self, input_path, server_map):
         self.enable_harness()
         # create directory to temporarily store generated content
@@ -73,6 +72,8 @@ Advanced Adapter
 To write an Adapter for an existing fuzzer/test case generator here is a generic example that can be modified. We currently use variations of this Adapter to run internal fuzzers such as [Avalanche](//github.com/MozillaSecurity/avalanche) and [Dharma](//github.com/MozillaSecurity/dharma) and external fuzzers such as [Domato](//github.com/googleprojectzero/domato) and [Radamsa](//gitlab.com/akihe/radamsa).
 
 This example assumes that the fuzzer takes two arguments `--count` number of test cases to generate and `--out` the path to dump test cases in. It also assumes when launched it will generate single files HTML test cases and will exit when complete returning 0 on success.
+
+#### example_adapter.py
 ```python
 from contextlib import contextmanager
 from os import devnull, listdir, remove
@@ -87,8 +88,6 @@ class ExampleError(AdapterError):
     pass
 
 class ExampleAdapter(Adapter):
-    NAME = "example"
-
     def setup(self, input_path, _):
         """ perform necessary setup here"""
         self.enable_harness()
@@ -151,4 +150,51 @@ class FuzzGenerator:
             remove(pending)
         if not self._queue:
             self._launch()
+```
+
+Installing
+----------
+
+In order to run the an adapter it must be installed. The first step is to create a package using Setuptools, more information can be found [here](//setuptools.readthedocs.io/en/latest/userguide/quickstart.html).
+
+Here is a simple example for demo purposes:
+
+#### setup.py
+```python
+from setuptools import setup
+
+setup(
+    name='grizzly-adapter-example',
+    version='0.0.1',
+    packages=['example_adapter'],
+    install_requires=[
+        'grizzly-framework',
+    ],
+    entry_points={
+       "grizzly_adapters": ["example = example_adapter.ExampleAdapter"]
+    },
+)
+```
+
+The directory structure for this should look like:
+```
+adapter_dev/
+    example_adapter.py
+    setup.py
+```
+
+To install the adapter for use:
+```
+python -m pip install -e adapter_dev --user
+```
+
+It should now be available via Grizzly (listed in `Installed Adapters`):
+```
+$ python -m grizzly -h
+usage: __main__.py ...
+
+positional arguments:
+  binary                Firefox binary to run
+  adapter               Installed Adapters: example
+...
 ```
