@@ -155,7 +155,7 @@ class FuzzGenerator:
 Installing
 ----------
 
-In order to run the an adapter it must be installed. The first step is to create a package using Setuptools, more information can be found [here](//setuptools.readthedocs.io/en/latest/userguide/quickstart.html).
+In order to run an adapter it must be installed. The first step is to create a package for use with Setuptools, more information can be found [here](//setuptools.readthedocs.io/en/latest/userguide/quickstart.html).
 
 Here is a simple example for demo purposes:
 
