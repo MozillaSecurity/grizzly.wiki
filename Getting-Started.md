@@ -44,7 +44,7 @@ python3 -m prefpicker browser-fuzzing.yml $CODE/prefs.js
 ## Running 'no-op' example adapter
 ```
 cd grizzly
-python3 -m grizzly $CODE/browsers/firefox/firefox no-op -p $CODE/prefs.js
+python3 -m grizzly $CODE/browsers/firefox/firefox no-op
 ```
 If everything is working correctly Firefox should launch with a single tab (the fuzzing harness) and a second tab should open and close rapidly. The 'no-op' adapter is meant to be an example and does not really do much. Hit `Ctrl+C` to stop Grizzly at any time.
 
