@@ -1,6 +1,6 @@
 Overview
 --------
-To run a fuzzer via Grizzly an [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) must be created. Depending on the fuzzer and the use case an Adapter may only be a few lines of Python. Only the `generate()` method must be implemented but typically `setup()` is implemented as well.
+To run a fuzzer via Grizzly an [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/adapter/adapter.py) must be created. Depending on the fuzzer and the use case an Adapter may only be a few lines of Python. Only the `generate()` method must be implemented but typically `setup()` is implemented as well.
 
 The function of the Adapter is to act as the interface between Grizzly and the fuzzer. This includes handling input data (if provided), output data and execution of the fuzzer. A [TestCase](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py) must be populated that Grizzly will then use to send the data to the browser. This must be done by the Adapter developer by using the API provided by TestCase and TestFile and in more advanced situations [ServerMap](//github.com/MozillaSecurity/grizzly/blob/master/sapphire/server_map.py).
 
@@ -8,7 +8,7 @@ The function of the Adapter is to act as the interface between Grizzly and the f
 
 The most basic Adapter only needs to add a single TestFile to the TestCase and it must point to `TestCase.landing_page` (the test case entry point). In other words if the Adapter attaches a TestFile to the TestCase object and `TestFile.file_name == TestCase.landing_page` Grizzly will handle the rest. TestFiles can be added to the TestCase via `TestCase.add_file()`. There are other ways to do this as well [see here](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py).
 
-To write an adapter see the [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/adapter.py) template and for a working example see the [no-op](//github.com/MozillaSecurity/grizzly/tree/master/grizzly/adapters/NoOpAdapter) example adapter.
+To write an adapter see the [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/adapter/adapter.py) template and for a working example see the [no-op](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/adapter/no_op_adapter/) example adapter.
 
 Basic Adapter
 -------------
@@ -21,7 +21,7 @@ from shutil import rmtree
 from subprocess import check_output
 from tempfile import mkdtemp
 
-from grizzly.common import Adapter, TestFile
+from grizzly.adapter import Adapter, TestFile
 
 class BasicExampleAdapter(Adapter):
     NAME = "basic"
@@ -78,11 +78,10 @@ from contextlib import contextmanager
 from os import devnull, listdir, remove
 from os.path import isdir, join as pathjoin
 from shutil import rmtree
-from subprocess import Popen
+from subprocess import DEVNULL, Popen, TimeoutExpired
 from tempfile import mkdtemp
-from time import sleep, time
 
-from grizzly.common import Adapter, AdapterError
+from grizzly.adapter import Adapter, AdapterError
 
 class ExampleError(AdapterError):
     pass
@@ -104,7 +103,7 @@ class ExampleAdapter(Adapter):
             self.fuzz["generator"].close()
 
 
-class FuzzGenerator(object):
+class FuzzGenerator:
     GEN_TIMEOUT = 120  # timeout for external test case generator
     QUEUE_SIZE = 10  # number of test cases to generate per batch
 
@@ -113,14 +112,13 @@ class FuzzGenerator(object):
         # build the command to call the external test case generator
         # make sure to put tests in the correct temp path
         self._cmd = [tool, "--count", str(self.QUEUE_SIZE), "--out", self._pool]
-        self._null = open(devnull, "w")
         self._queue = None
         self._worker = None
         self._launch()
 
     def _launch(self):
         # launch external test case generator / fuzzer
-        self._worker = Popen(self._cmd, shell=False, stdout=self._null, stderr=self._null)
+        self._worker = Popen(self._cmd, shell=False, stdout=DEVNULL, stderr=DEVNULL)
 
     def close(self):
         if self._worker is not None:
@@ -129,24 +127,21 @@ class FuzzGenerator(object):
             self._worker.wait()
         if isdir(self._pool):
             rmtree(self._pool, ignore_errors=True)
-        self._null.close()
 
     @contextmanager
     def fuzzed_file(self):
         if self._worker is not None:
-            # wait for sample generation to complete
-            deadline = time() + self.GEN_TIMEOUT
-            while self._worker.poll() is None:
-                if time() > deadline:
-                    self._worker.terminate()
-                    raise ExampleError("Timeout (%ds) waiting for generator" % (self.GEN_TIMEOUT,))
-                sleep(0.05)
+            try:
+                self._worker.wait(timeout=self.GEN_TIMEOUT)
+            except TimeoutExpired:
+                self._worker.terminate()
+                raise ExampleError("Generator timed out (%ds)" % (self.GEN_TIMEOUT,)) from None
             if self._worker.returncode != 0:
-                raise ExampleError("Test case generator returned %d" % (self._worker.returncode,))
+                raise ExampleError("Generator returned %d" % (self._worker.returncode,))
             self._worker = None
             self._queue = listdir(self._pool)
             if not self._queue:
-                raise ExampleError("Test case generator failed to generate test cases")
+                raise ExampleError("Generator failed to generate test cases")
         elif not self._queue:
             raise ExampleError("Queue is empty and worker is not running")
         pending = pathjoin(self._pool, self._queue.pop())
