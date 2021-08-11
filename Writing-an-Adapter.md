@@ -152,7 +152,7 @@ class FuzzGenerator:
             self._launch()
 ```
 
-Installing
+Package and Install
 ----------
 
 In order to run an adapter it must be installed. The first step is to create a package for use with Setuptools, more information can be found [here](//setuptools.readthedocs.io/en/latest/userguide/quickstart.html).
