@@ -1,10 +1,10 @@
 ## Overview
-Grizzly Replay is a tool to enable (re)running existing test cases. It can be used to verify fixes or investigate issues by capturing logs with different builds and debugging tools. All that is needed is a [browser build](Getting-Started#get-a-firefox-build) and a [test case](test-cases). Be sure to check `python3 -m grizzy.replay -h` for all available options.
+Grizzly Replay is a tool to enable (re)running existing test cases. It can be used to verify fixes or investigate issues by capturing logs with different builds and debugging tools. All that is needed is a [browser build](Getting-Started#get-a-firefox-build) and a [test case](test-cases). Be sure to check `python3 -m grizzly.replay -h` for all available options.
 
 ## Common scenarios
 
 ### Simple replay
-To verify a test case `python3 -m grizzy.replay <browser-build> <testcase>` will do the trick. The exit code will be set to 0 on success (result found) otherwise it will be 1.
+To verify a test case `python3 -m grizzly.replay <browser-build> <testcase>` will do the trick. The exit code will be set to 0 on success (result found) otherwise it will be 1.
 
 ### Debugging
 Using `-l <log_path>` will save target logs from stderr & stdout and debuggers to the specified path.
