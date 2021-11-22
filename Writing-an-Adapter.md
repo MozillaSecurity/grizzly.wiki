@@ -176,7 +176,7 @@ adapter_dev/
 
 To install the adapter for use:
 ```
-python -m pip install -e adapter_dev --user
+python -m pip install -e adapter_dev
 ```
 
 It should now be available via Grizzly (listed in `Installed Adapters`):
