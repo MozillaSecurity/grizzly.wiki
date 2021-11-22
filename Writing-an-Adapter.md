@@ -158,12 +158,11 @@ from setuptools import setup
 setup(
     name='grizzly-adapter-example',
     version='0.0.1',
-    packages=['example_adapter'],
     install_requires=[
         'grizzly-framework',
     ],
     entry_points={
-       "grizzly_adapters": ["example = example_adapter.ExampleAdapter"]
+       "grizzly_adapters": ["example = example_adapter:ExampleAdapter"]
     },
 )
 ```
