@@ -1,4 +1,3 @@
-## Generated test cases
 Test cases generated using Grizzly are intended to be standalone. This means that Grizzly should not be required to reproduce issues but it can be helpful.
 
 Things to consider when attempting to run a test case without Grizzly:
