@@ -1,3 +1,13 @@
+## Generated test cases
+Test cases generated using Grizzly are intended to be standalone. This means that Grizzly should not be required to reproduce issues but it can be helpful.
+
+Things to consider when attempting to run a test case without Grizzly:
+* Test cases are served via a web server not loaded directly from the file system when run via Grizzly.
+* By default Grizzly will open test cases in a new tab via a call to `window.open()`. Use `--no-harness` to disable this.
+* Some issues are triggered during browser shutdown. Browser shutdown may not happen automatically.
+* Environment variables and files (for example `prefs.js` files) can enable and disable features and may be required. Grizzly will generate a `prefs.js` file for fuzzing using [PrefPicker](//github.com/MozillaSecurity/prefpicker) if one is not provided.
+* Some issues are timing dependent and may be unreliable due to previously mentioned or other unrelated reasons. 
+
 ## Loading test cases
 There are a few forms of a test case that are supported. These are most relevant when using [Grizzly Replay](grizzly-replay) or [Grizzly Reduce](grizzly-reduce).
 
@@ -7,7 +17,7 @@ Very simple. A single file with no includes, just the content that triggers the 
 ### Directory
 This offers more flexibility. This is the format output by Grizzly while fuzzing.
 
-The directory *must* contain a test case and a `test_info.json` file. The test case `test.html` can also include other files such as `scripts/fuzz.js` and `media.webm` for example. The test case can also include a `prefs.js` file which will be used automatically if detected or a custom file can be provided via `-p`.
+The directory *must* contain a test case and a `test_info.json` file. The test case `test.html` can also include other files such as `scripts/fuzz.js` and `media.webm` for example. The test case can also include a `prefs.js` file which will be used automatically if detected or a custom file can be provided via `--asset`.
 
 `test_info.json` must define the test case entry point, in this case it is `test.html`:
 ```json
