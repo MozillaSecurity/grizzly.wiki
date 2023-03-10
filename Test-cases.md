@@ -43,7 +43,7 @@ test/test_info.json
 ```
 
 ### Multi-test
-This is a collection of directories. When fuzzing with Grizzly the option `-c <#>` that allows the user to specify the to also include the last `#` of test cases in a addition to the most recent. Sometime a test case can be dependent on the previous test case (this is not idea but is sometimes unavoidable).
+This is a collection of directories. When fuzzing with Grizzly the option `-c <#>` allows the user to also include the last `#` of test cases in addition to the most recent. Sometimes a test case can be dependent on the previous test case (this is not ideal but is sometimes unavoidable).
 
 The directory structure would look like this:
 ```
