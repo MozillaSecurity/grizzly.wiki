@@ -6,7 +6,7 @@ The function of the Adapter is to act as the interface between Grizzly and the f
 
 **NOTE:** The API is subject to change _without notice_, although this will likely happen infrequently.
 
-The most basic Adapter only needs to add a single file to the TestCase and it must point to `TestCase.landing_page` (the test case entry point). In other words if the Adapter attaches a file like this `TestCase.add_from_file(file, file_name=TestCase.landing_page)` Grizzly will handle the rest. Note that `add_from_file()` takes `copy=<bool>` as an argument which will either copy or move (default) the file. The TestCase implementation can be [found here](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py).
+The most basic Adapter only needs to add a single file to the TestCase and it must point to `TestCase.entry_point` (the test case entry point). In other words if the Adapter attaches a file like this `TestCase.add_from_file(file, file_name=TestCase.entry_point)` Grizzly will handle the rest. Note that `add_from_file()` takes `copy=<bool>` as an argument which will either copy or move (default) the file. The TestCase implementation can be [found here](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/common/storage.py).
 
 To write an adapter see the [Adapter](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/adapter/adapter.py) template and for a working example see the [no-op](//github.com/MozillaSecurity/grizzly/blob/master/grizzly/adapter/no_op_adapter/) example adapter.
 
@@ -55,7 +55,7 @@ class BasicExampleAdapter(Adapter):
         gen_file = next(self.fuzz["working"].iterdir())
         # add file to the test case as the landing page (entry point)
         testcase.add_from_file(
-            gen_file, file_name=testcase.landing_page, required=True, copy=False
+            gen_file, file_name=testcase.entry_point, required=True, copy=False
         )
 
     def shutdown(self):
@@ -91,7 +91,7 @@ class ExampleAdapter(Adapter):
 
     def generate(self, testcase, _):
         with self.fuzz["generator"].fuzzed_file() as file:
-            testcase.add_from_file(file, file_name=testcase.landing_page, required=True)
+            testcase.add_from_file(file, file_name=testcase.entry_point, required=True)
 
     def shutdown(self):
         if "generator" in self.fuzz:
