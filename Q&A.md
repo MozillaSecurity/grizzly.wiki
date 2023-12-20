@@ -1,5 +1,5 @@
 **Q:** Is Grizzly required to reproduce issues that it finds?  
-**A:** No. Test cases are intended to be standalone. In some case a prefs files may be required.
+**A:** No. Test cases are intended to be standalone. If problems arise make sure the browser build type is correct and the browser is configured correctly (prefs.js).
 
 **Q:** Can multiple Grizzly instances be run in parallel?  
 **A:** Yes, if your Adapter is multi-process safe, Grizzly is too.
