@@ -1,3 +1,6 @@
+**Q:** Is Grizzly required to reproduce issues that it finds?  
+**A:** No. Test cases are intended to be standalone. In some case a prefs files may be required.
+
 **Q:** Can multiple Grizzly instances be run in parallel?  
 **A:** Yes, if your Adapter is multi-process safe, Grizzly is too.
 
