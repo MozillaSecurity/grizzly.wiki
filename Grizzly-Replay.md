@@ -9,6 +9,9 @@ To verify a test case `python3 -m grizzly.replay <browser-build> <testcase>` wil
 ### Debugging
 Using `-l <log_path>` will save target logs from stderr & stdout and debuggers to the specified path.
 
+### Attach a debugger
+Use `--post-launch-delay <seconds>` with a positive value to allow a chance to attach a debugger before loading the test case.
+
 ### Unreliable test cases
 Test cases may not always reproduce an issue on the first attempt. In this case it is helpful to use the `--repeat <#>` flag.
 
