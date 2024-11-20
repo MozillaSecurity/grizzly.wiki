@@ -23,7 +23,7 @@
 **A:** Yes. See [here](//github.com/MozillaSecurity/grizzly/wiki/Writing-an-Adapter#advanced-adapter) for an example.
 
 **Q:** How do I get an aggregate report for fuzzing instances?  
-**A:** `python3 -m grizzly.common.status_reporter --system-report`
+**A:** `grizzly-status --system-report`
 
 **Q:** Can I fuzz other applications that are not browsers, such as the JS shell, etc?  
 **A:** No. Grizzly had been built specifically to handle the complexities of browser fuzzing.
