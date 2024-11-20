@@ -1,6 +1,6 @@
 Basic Structure
 ---------------
-By default Grizzly will output all fuzzing results to the filesystem. NOTE: [Grizzly Replay](Grizzly-Replay) and [Grizzly Reduce](Grizzly-Reduce) function differently. They can be found in `./results/` with a structure like so:
+By default Grizzly will output all fuzzing results to the filesystem. Results can be found in `<log_path>/results/` ([replay](Grizzly-Replay) and [reduce](Grizzly-Reduce) behave differently). Log path is set via `-o` and defaults to `'.'`. The directory structure looks like this:
 
 * `./results/` <-- base directory
   * `4898abe4c507fae7dd438f5cc343725489723181` <-- bucket directory
