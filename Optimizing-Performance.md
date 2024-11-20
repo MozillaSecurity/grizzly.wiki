@@ -23,7 +23,7 @@ Avoid relaunching the browser if possible. Launching the browser is slow and res
 ### Benchmarking
 Making optimal use of the machine's resources will take some trial and error. Parallel Grizzly instances can be added and removed until the optimal number is found. Again when scaling locally a good starting point is 2 physical cores to 1 Grizzly instance (2:1).
 
-These results are from running the Grizzly `no-op` adapter on a 20 core (+20 hyper-thread) machine with an ASan-opt build. This adapter does basically nothing and in a normal use case a test case would take some time to run so iteration rates will be lower. To generate aggregate reports use `grizzly.status --system-report`. Note iteration data is only collected every 60 seconds.
+These results are from running the Grizzly `no-op` adapter on a 20 core (+20 hyper-thread) machine with an ASan-opt build. This adapter does basically nothing and in a normal use case a test case would take some time to run so iteration rates will be lower. To generate aggregate reports use `grizzly-status --system-report`. Note iteration data is only collected every 60 seconds.
 
 This example shows a single instance running at an iteration rate of `3.61` iterations/second.
 ```
