@@ -16,3 +16,5 @@ Install APK and prepare device:
 Run test case:
 
     grizzly-replay <gv-apk> <testcase> --platform firefox-android --no-harness --timeout 10 --repeat 10 -o .
+
+When complete you can remove the `Android` directory from your user directory if you no longer require the emulator or tools.
